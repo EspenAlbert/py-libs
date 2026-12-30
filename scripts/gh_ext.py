@@ -155,8 +155,6 @@ def ensure_disk_path_updated(func: T) -> T:
     def wrapper(self_: GhExtExport, *args: Any, **kwargs: Any) -> Any:
         try:
             return func(self_, *args, **kwargs)
-        except BaseException as e:
-            raise e
         finally:
             file_ext = self_.disk_path.suffix
             assert file_ext in (".yaml", ".yml"), (

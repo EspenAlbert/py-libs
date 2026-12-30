@@ -1,6 +1,8 @@
 import logging
 from pathlib import Path
 
+logger = logging.getLogger(__name__)
+
 ROOT_PATH = Path(__file__).parent.parent
 template = """\
 [project]
@@ -35,6 +37,6 @@ if __name__ == "__main__":
         content = template.format(
             NAME=project, NAME_UNDERSCORE=project.replace("-", "_")
         )
-        logging.warning(f"Writing to {path}")
+        logger.warning(f"Writing to {path}")
         if not path.exists():
             path.write_text(content)
